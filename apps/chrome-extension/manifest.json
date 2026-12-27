@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "EchoAgent",
+  "version": "0.2.0",
+  "minimum_chrome_version": "120",
+  "description": "Listen privately to pasted text, selections and replies you choose with Echo it.",
+  "action": { "default_title": "Open EchoAgent" },
+  "permissions": ["sidePanel", "contextMenus", "scripting"],
+  "optional_host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "index.html" },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none';"
+  }
+}

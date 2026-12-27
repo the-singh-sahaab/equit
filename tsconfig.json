@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target":"ES2023","module":"ESNext","moduleResolution":"bundler",
+    "strict":true,"noUncheckedIndexedAccess":true,"noUnusedLocals":true,
+    "noUnusedParameters":true,"allowImportingTsExtensions":true,"resolveJsonModule":true,
+    "noEmit":true,"skipLibCheck":true,"types":[]
+  },
+  "include":["apps/browser-prototype/*.ts","packages/*.ts","benchmarks/*.ts"]
+}

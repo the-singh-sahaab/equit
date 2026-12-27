@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://huggingface.co https://*.hf.co ipc: http://ipc.localhost; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>EchoAgent · Listen locally</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="icon.svg" width="36" height="36" alt="" /><b>EchoAgent</b
+      ><span id="privacy">Private session</span>
+    </header>
+    <details id="echoSites" hidden>
+      <summary>Show “Echo it” beside chat replies</summary>
+      <p>
+        Enable only where permitted. Echo it replaces the player text and reads the latest visible reply
+        aloud on this device. You can also select text and right-click Echo it.
+      </p>
+      <div id="siteOptions"></div>
+      <p id="siteStatus" role="status"></p>
+    </details>
+    <main>
+      <section class="source">
+        <div class="row">
+          <label for="source">Your response</label><button id="paste" hidden>Paste clipboard</button
+          ><button id="clear">Clear text</button>
+        </div>
+        <textarea
+          id="source"
+          placeholder="Paste text or Markdown here…"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          maxlength="500000"
+        ></textarea>
+        <div class="row">
+          <small id="count">0 words</small><button id="example">Try an example</button>
+          <button id="clipboardListen" hidden>Paste &amp; listen</button>
+        </div>
+        <details>
+          <summary>Chapters</summary>
+          <nav id="chapters" aria-label="Chapters">Headings appear here when you listen.</nav>
+        </details>
+        <details>
+          <summary>Original &amp; spoken text</summary>
+          <h3>Original</h3>
+          <pre id="original"></pre>
+          <h3>Spoken passage</h3>
+          <pre id="spoken"></pre>
+        </details>
+      </section>
+      <section class="deck">
+        <div class="row">
+          <span class="eyebrow">LISTEN LOCALLY</span><small id="local">Checking files…</small>
+        </div>
+        <h1 id="title">Ready when you are</h1>
+        <div id="passage">Your text and audio stay on this device.</div>
+        <div class="twocol">
+          <label
+            >Voice<select id="voice">
+              <option value="lessac">Lessac · Piper</option>
+              <option value="af_heart">Heart · Kokoro</option>
+              <option value="af_bella">Bella · Kokoro</option>
+            </select></label
+          >
+          <label
+            >Narration<select id="mode">
+              <option value="natural">Natural</option>
+              <option value="full">Full · literal</option>
+              <option value="smart">Smart</option>
+              <option value="skip">Skip fenced code</option>
+            </select></label
+          >
+        </div>
+        <small
+          >Natural skips formatting and pauses at punctuation. Choose Full to hear symbols. Try Heart or
+          Bella for a different voice; both may need more time to buffer.</small
+        >
+        <div id="setup">
+          <p id="downloadInfo"></p>
+          <button id="download">Download voice</button>
+        </div>
+        <div id="loading" hidden>
+          <label>Preparing voice <progress id="progress" max="1"></progress></label>
+          <button id="cancel">Cancel</button>
+        </div>
+        <p id="status" role="status">Paste a response, then press Listen.</p>
+        <p id="slow" hidden>Speech is falling behind. Pause to buffer or lower the speed.</p>
+        <canvas height="5" id="buffer" aria-hidden="true"></canvas>
+        <input
+          id="seek"
+          aria-label="Playback position in seconds"
+          type="range"
+          min="0"
+          max="1"
+          value="0"
+          step=".1"
+        />
+        <div class="row times"><span id="elapsed">0:00</span><span id="total">0:00</span></div>
+        <small id="ahead">0:00 buffered</small>
+        <div class="transport">
+          <button id="back" aria-label="−10s · Back 10 seconds">−10s</button>
+          <button id="play" class="primary">Listen</button>
+          <button id="forward" aria-label="+10s · Forward 10 seconds">+10s</button>
+          <button id="stop">Stop</button>
+        </div>
+        <div class="row">
+          <button id="prev" aria-label="Previous sentence">‹ Sentence</button
+          ><button id="next" aria-label="Next sentence">Sentence ›</button>
+        </div>
+        <div class="row">
+          <button id="prevCh" aria-label="Previous chapter">‹ Chapter</button
+          ><button id="nextCh" aria-label="Next chapter">Chapter ›</button>
+        </div>
+        <div class="twocol">
+          <label
+            >Speed<select id="rate">
+              <option>0.5</option>
+              <option>0.75</option>
+              <option selected>1</option>
+              <option>1.25</option>
+              <option>1.5</option>
+              <option>1.75</option>
+              <option>2</option>
+              <option>2.5</option>
+              <option>3</option>
+            </select></label
+          >
+          <label>Volume <input type="range" min="0" max="1" step=".01" value="1" id="volume" /></label>
+        </div>
+        <audio id="audio" preload="auto"></audio>
+      </section>
+    </main>
+    <footer>
+      <details>
+        <summary>Privacy &amp; storage</summary>
+        <p>
+          Closing the player ends playback. Only voice files and speed, volume and voice preferences are
+          kept by default.
+        </p>
+        <label
+          ><input id="remember" type="checkbox" /> Save the last response and position on this
+          device</label
+        >
+        <p>Turning this off deletes the saved copy. Audio stays in memory unless you export it.</p>
+        <button id="restore" disabled>Resume saved text</button>
+        <button id="export" disabled>Export complete WAV</button>
+        <button id="erase">Clear all local data</button>
+        <div id="hotkey" hidden>
+          <label>Open player shortcut <input id="keys" placeholder="Ctrl+Shift+E" /></label
+          ><button id="register">Set shortcut</button><button id="unregister">Remove shortcut</button>
+        </div>
+      </details>
+    </footer>
+  </body>
+</html>

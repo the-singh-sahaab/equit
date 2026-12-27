@@ -1,0 +1,11 @@
+{
+  "productName": "EchoAgent",
+  "version": "0.1.0",
+  "identifier": "local.echoagent.player",
+  "build": {"frontendDist":"../../../dist/web"},
+  "app": {
+    "windows": [{"title":"EchoAgent","width":1080,"height":820,"minWidth":360,"minHeight":500,"dragDropEnabled":false}],
+    "security":{"csp":"default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://huggingface.co https://*.hf.co; media-src blob:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"}
+  },
+  "bundle":{"active":true,"targets":["nsis"],"icon":["icons/icon.ico"],"windows":{"webviewInstallMode":{"type":"skip"},"nsis":{"installMode":"currentUser"}}}
+}

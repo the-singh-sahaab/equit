@@ -1,0 +1,27 @@
+{
+  "name": "echoagent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node benchmarks/download.mjs",
+    "bench": "node benchmarks/run.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "e2e": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1",
+    "phonemizer": "1.2.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@tauri-apps/cli": "2.13.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.6.2",
+    "typescript": "7.1.2"
+  }
+}

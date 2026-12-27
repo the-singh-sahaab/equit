@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"EchoAgent local resume record; offsets in seconds, chunk IDs anchored at UTF-16 source offsets",
+  "type":"object",
+  "required":["version","source","id","offset","mode","voice"],
+  "properties":{
+    "version":{"const":1},
+    "source":{"type":"string","maxLength":500000,"pattern":"\\S"},
+    "id":{"type":"string","pattern":"^v1:[0-9]+$"},
+    "offset":{"type":"number","minimum":0},
+    "mode":{"enum":["natural","full","smart","skip"]},
+    "voice":{"enum":["lessac","af_bella","af_heart"]}
+  }
+}

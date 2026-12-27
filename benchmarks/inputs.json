@@ -1,0 +1,6 @@
+{
+  "short":"We can start listening while the next paragraph is still being prepared.",
+  "long":"A research team compared two methods of storing energy. They measured temperature and power consumption every minute. After three weeks, the smaller system had used less electricity, but it needed more frequent maintenance. The researchers recommend repeating the experiment in a colder climate before drawing a conclusion.",
+  "code":"def total(items): return sum(items)\nprint(total([1, 2, 3]))",
+  "mixed":"Chapter 2: The API returned 404. See example.org for details. The cost is $12.50."
+}
