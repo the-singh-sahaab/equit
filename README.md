@@ -2,6 +2,10 @@
 
 **Listen to long AI replies with one click.** The app and Chrome extension are called **EchoAgent**.
 
+## Demo
+
+https://github.com/user-attachments/assets/d2f3b247-8010-4142-a542-ec0ed49a075e
+
 ## Why I built this
 
 I built this out of pure frustration. I’d ask an LLM a question, get a genuinely useful answer, and then see how far I had to scroll. Halfway through, I’d get bored reading the very thing I’d asked it to explain.
